@@ -55,6 +55,7 @@
 
   function siapkan(teks) {
     return teks.normalize('NFC').toLowerCase()
+      .replace(/(?<=^|[\s\p{L}'^])\.e/gu, 'é')   // .e = é (taling), pintasan untuk keyboard tanpa é
       .replace(/(?<=^|[\s\p{L}'^])\.([tdnsrlmh])/gu, (m, b) => TITIK[b])
       .replace(/ṃ/g, 'ṁ').replace(/ṙ/g, 'ṛ').replace(/ṅ/g, 'ng').replace(/ñ/g, 'ny')
       .replace(/(?<![\p{L}\p{M}'^])o[mṁ](?![\p{L}\p{M}])/gu, 'ॐ')   // Om → ongkara
@@ -68,6 +69,7 @@
     const besar = (m, r) => (m !== m.toLowerCase() ? r.toUpperCase() : r);
     return teks.normalize('NFC')
       .replace(/(?<=^|[\s\p{L}'^])\.([tdnsrlmhTDNSRLMH])/gu, (m, b) => besar(b, TITIK[b.toLowerCase()]))
+      .replace(/(?<=^|[\s\p{L}'^])\.([eE])/gu, (m, b) => (b === 'E' ? 'É' : 'é'))
       .replace(/\^/g, '').replace(/n'y/gi, m => m.replace("'", ''));
   }
 

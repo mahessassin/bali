@@ -48,7 +48,7 @@ for a, b in [(".cuplikan{display:none;font-family:'Aksara Kawi','Noto Sans Kawi'
 # ---------- Bilah dan alat tulis ----------
 rep('<span class="aks" aria-hidden="true">𑼒</span><h1>Dokumen aksara Kawi</h1>', '<span class="aks" aria-hidden="true">ᬩ</span><h1>Dokumen aksara Bali</h1>')
 rep('title="Tulisan baku seperti di prasasti: kata disambung tanpa spasi"', 'title="Tulisan baku seperti di lontar: kata disambung tanpa spasi, konsonan akhir kata disambung gantungan"')
-HURUF = [('é', 'taling (ketik è juga bisa)'), ('ā', 'tedung (a panjang)'), ('ī', 'ulu sari (i panjang)'), ('ū', 'suku ilut (u panjang)'),
+HURUF = [('é', 'taling (ketik .e atau è juga bisa)'), ('ā', 'tedung (a panjang)'), ('ī', 'ulu sari (i panjang)'), ('ū', 'suku ilut (u panjang)'),
          ('ṛ', 'ra repa'), ('ṝ', 'ra repa panjang'), ('ḷ', 'la lenga'), ('ṭ', 'ta latik'), ('ḍ', 'da murda'), ('ṇ', 'na rambat'),
          ('ś', 'sa saga'), ('ṣ', 'sa sapa'), ('ṁ', 'cecek'), ('ḥ', 'bisah')]
 papan = ''.join(f'<button type="button" data-h="{h}" title="{t}" aria-label="Sisipkan {h}, {t}">{h}</button>' for h, t in HURUF)
@@ -64,7 +64,7 @@ rep('placeholder="Misalnya: Prasasti Canggal"', 'placeholder="Misalnya: Pura Bes
 potong('    <h3>Menulis</h3>', '    <h3>Tebal, miring, ukuran, dan tautan</h3>', '''    <h3>Menulis</h3>
     <p>Ketik dalam huruf Latin di kolom <b>Tulis</b>. Hasilnya langsung tampil dalam aksara Bali di kertas. Klik bagian mana pun di kertas untuk menyuntingnya.</p>
     <ul>
-      <li><b>e</b> dibaca pepet seperti pada <i>keneh</i>, <b>é</b> taling seperti pada <i>méong</i>, dan <b>o</b> ditulis dengan taling tedung. Untuk é, pakai tombol <b>é</b> atau ketik è.</li>
+      <li><b>e</b> dibaca pepet seperti pada <i>keneh</i>, <b>é</b> taling seperti pada <i>méong</i>, dan <b>o</b> ditulis dengan taling tedung. Untuk é, pakai tombol <b>é</b> atau ketik .e atau è.</li>
       <li>Gabungan <b>dh bh th kh gh ph ch jh</b> menjadi aksara mahaprana: <i>dharma</i> → <span class="aks" data-aks="dharma"></span>, <i>Bhatara</i> → <span class="aks" data-aks="Bhatara"></span>. Huruf ā ī ū ṛ ś ṣ ṭ ḍ ṇ ada di papan huruf, atau ketik <b>.s .t .d .n .r</b>; <b>sh</b> menjadi ś.</li>
       <li>Gantungan, cecek, surang, dan bisah ditulis otomatis. Vokal di awal kata ditulis dengan ha; beri <b>^</b> di depan vokal untuk aksara swara: <b>^Indonésia</b> → <span class="aks" data-aks="^Indonésia"></span>. Kata <i>Om</i> ditulis dengan ongkara <span class="aks" data-aks="Om"></span>.</li>
       <li>Koma menjadi carik <span class="aks" data-aks=","></span> dan titik menjadi carik pareren <span class="aks" data-aks="."></span>. Angka ditulis dengan angka Bali yang diapit carik: 2026 → <span class="aks" data-aks="2026"></span>.</li>
