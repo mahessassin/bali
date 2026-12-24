@@ -470,5 +470,8 @@ rep("#tik-swara .aks{font-size:18px;line-height:1;margin-left:2px;color:var(--ak
 rep('/* Paribasan */', '/* Kepala bagian ungkapan */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
+# Motif khas Bali untuk pola editor dan latar bagian Huruf
+import motif
+s = motif.pasang(s, 'bali', '#2a2618')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))
