@@ -49,12 +49,12 @@ for a, b in [(".cuplikan{display:none;font-family:'Aksara Kawi','Noto Sans Kawi'
 rep('<span class="aks" aria-hidden="true">𑼒</span><h1>Dokumen aksara Kawi</h1>', '<span class="aks" aria-hidden="true">ᬩ</span><h1>Dokumen aksara Bali</h1>')
 rep('title="Tulisan baku seperti di prasasti: kata disambung tanpa spasi"', 'title="Tulisan baku seperti di lontar: kata disambung tanpa spasi, konsonan akhir kata disambung gantungan"')
 HURUF = [('é', 'taling (ketik .e atau è juga bisa)'), ('ā', 'tedung (a panjang)'), ('ī', 'ulu sari (i panjang)'), ('ū', 'suku ilut (u panjang)'),
-         ('ṛ', 'ra repa'), ('ṝ', 'ra repa panjang'), ('ḷ', 'la lenga'), ('ṭ', 'ta latik'), ('ḍ', 'da murda'), ('ṇ', 'na rambat'),
+         ('ṛ', 'ra repa'), ('ṝ', 'ra repa panjang'), ('ḷ', 'la lenga'), ('ḹ', 'la lenga panjang'), ('ö', 'pepet tedung (pepet panjang)'), ('ṭ', 'ta latik'), ('ḍ', 'da murda'), ('ṇ', 'na rambat'),
          ('ś', 'sa saga'), ('ṣ', 'sa sapa'), ('ṁ', 'cecek'), ('ḥ', 'bisah')]
 papan = ''.join(f'<button type="button" data-h="{h}" title="{t}" aria-label="Sisipkan {h}, {t}">{h}</button>' for h, t in HURUF)
 potong('      <div class="papan" id="papan"', '      <p class="catat">',
        f'      <div class="papan" id="papan" role="group" aria-label="Sisipkan huruf">{papan}'
-       '<button type="button" data-h="^" class="tanda" title="Tanda aksara swara: letakkan di depan vokal, misalnya ^Indonésia" aria-label="Sisipkan tanda ^ untuk aksara swara">^ swara</button></div>\n')
+       '<button type="button" data-h="^" class="tanda" title="Tanda aksara swara: letakkan di depan vokal, misalnya ^Indonésia" aria-label="Sisipkan tanda ^ untuk aksara swara">^ swara</button><button type="button" class="aks" data-h="᭚" title="panti" aria-label="Sisipkan panti">᭚</button><button type="button" class="aks" data-h="᭛" title="pamada" aria-label="Sisipkan pamada">᭛</button><button type="button" class="aks" data-h="᭜" title="windu" aria-label="Sisipkan windu">᭜</button><button type="button" class="aks" data-h="᭟᭜᭟" title="pasalinan" aria-label="Sisipkan pasalinan">᭟᭜᭟</button><button type="button" class="aks" data-h="᭠" title="pameneng" aria-label="Sisipkan pameneng">᭠</button><button type="button" class="aks" data-h="᭽" title="panti lantang" aria-label="Sisipkan panti lantang">᭽</button><button type="button" class="aks" data-h="᭾" title="pamada lantang" aria-label="Sisipkan pamada lantang">᭾</button></div>\n')
 potong('      <p class="catat">', '</p>',
        '      <p class="catat"><b>e</b> = pepet, <b>é</b> = taling, <b>o</b> = taling tedung. <b>dh bh th</b> → da madu, ba kembang, ta tawa. Beri <b>^</b> di depan vokal untuk aksara swara. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.')
 rep('.papan button:hover{border-color:var(--aksen)}', '.papan button:hover{border-color:var(--aksen)}\n.papan button.tanda{font:500 13px var(--sans);padding:0 10px}')

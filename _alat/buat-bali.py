@@ -5,6 +5,8 @@ SUMBER = os.path.join(os.path.dirname(__file__), '..', '..', 'alih-aksara-jawa',
 TUJUAN = os.path.join(os.path.dirname(__file__), '..', 'index.html')
 MESIN = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'transliterasi.js'))
 s = open(SUMBER).read()
+# Buang bagian khusus Jawa (pangrangkep, tanda hiasan) yang ditandai JAWA-SAJA
+s = re.sub(r'(?m)^[ \t]*(?:<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/)\n|<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/', '', s, flags=re.S)
 
 def bali(*teks, spasi=True):
     js = 'const B=require(%s);console.log(JSON.stringify(%s.map(t=>B.alihAksara(t,{spasi:%s}))))' % (
@@ -164,7 +166,7 @@ potong('<button type="button" class="hero-aks aks" id="hero-aks" aria-label="Tul
 
 # ---------------- Alat ----------------
 HURUF_KHUSUS = [('é', 'taling'), ('^', 'aksara swara untuk vokal sesudahnya'), ('ā', 'tedung (a panjang)'), ('ī', 'ulu sari (i panjang)'), ('ū', 'suku ilut (u panjang)'),
-                ('ṛ', 'ra repa'), ('ṝ', 'ra repa panjang'), ('ḷ', 'la lenga'),
+                ('ṛ', 'ra repa'), ('ṝ', 'ra repa panjang'), ('ḷ', 'la lenga'), ('ḹ', 'la lenga panjang'), ('ö', 'pepet tedung (pepet panjang)'),
                 ('ṭ', 'ta latik'), ('ḍ', 'da murda'), ('ṇ', 'na rambat'), ('ś', 'sa saga'), ('ṣ', 'sa sapa'),
                 ('ṁ', 'cecek'), ('ḥ', 'bisah')]
 papan = ''.join(f'<button type="button" data-h="{h}" title="{t}" aria-label="{h}, {t}">{h}</button>' for h, t in HURUF_KHUSUS)
@@ -220,21 +222,28 @@ HURUF_JS = r'''  const tile = (aks, lat, nama, sisipan = lat) =>
   const SWALAL = ['kh', 'gh', 'ch', 'jh', 'ṭ', 'ṭh', 'ḍ', 'ḍh', 'ṇ', 'th', 'dh', 'ph', 'bh', 'ś', 'ṣ'];
   // Aksara swara: klik menyisipkan ^ agar ditulis sebagai swara, bukan ha
   $('g-swara').innerHTML = ['a', 'ā', 'i', 'ī', 'u', 'ū', 'ṛ', 'ṝ', 'ḷ', 'ḹ', 'é', 'o'].map(l => tile(AKSARA_SWARA[l], l, '', /[ṛṝḷḹ]/.test(l) ? l : '^' + l)).join('')
-    + tile('ᬐ', 'ai', 'aikara', '') + tile('ᬒ', 'au', 'okara tedung', '');
+    + tile('ᬐ', 'ai', 'airsana', '^ai') + tile('ᬒ', 'au', 'okara tedung', '^au');
   $('g-wyanjana').innerHTML = WREASTRA.map(l => tile(WIANJANA[l], l + 'a')).join('');
   $('g-swalalita').innerHTML = SWALAL.map(l => tile(WIANJANA[l], l + 'a', NAMA[l])).join('')
     + [['f', 'pa + rerekan'], ['v', 'wa + rerekan'], ['z', 'ja + rerekan'], ['q', 'ka + rerekan']].map(([l, n]) => tile(WIANJANA[l], l + 'a', n)).join('');
   // Gantungan ditampilkan menempel pada lingkaran titik (◌) sebagai pengganti aksara di atasnya
   $('g-pasangan').innerHTML = [...WREASTRA, ...SWALAL].map(l => tile('◌᭄' + WIANJANA[l], l + 'a', l === 'r' ? 'guwung' : l === 'y' ? 'nania' : l === 'w' ? 'suku kembung' : '')).join('');
   const PANGANGGE = [['kā', 'tedung'], ['ki', 'ulu'], ['kī', 'ulu sari'], ['ku', 'suku'], ['kū', 'suku ilut'], ['ké', 'taling'], ['ko', 'taling tedung'], ['ke', 'pepet'],
-    ['kṛ', 'guwung macelek'], ['kṝ', 'guwung macelek tedung'], ['kḷ', 'la lenga'], ['kang', 'cecek'], ['kar', 'surang'], ['kah', 'bisah'], ['kam̐', 'ulu candra'], ['k', 'adeg-adeg']];
+    ['kṛ', 'guwung macelek'], ['kṝ', 'guwung macelek tedung'], ['kḷ', 'la lenga'], ['kḹ', 'la lenga tedung'], ['kö', 'pepet tedung'], ['kang', 'cecek'], ['kar', 'surang'], ['kah', 'bisah'], ['kam̐', 'ulu candra'], ['k', 'adeg-adeg']];
   $('g-sandhangan').innerHTML = PANGANGGE.map(([l, n]) => tile(alihAksara(l), l, n)).join('')
     // Taling repa dan taling repa tedung: tidak punya ejaan Latin sendiri di alat ini
     + tile('ᬓᬿ', 'kai', 'taling repa', '') + tile('ᬓᭁ', 'kau', 'taling repa tedung', '') + tile('ᬓᬀ', '', 'ulu ricem', '');
   $('g-angka').innerHTML = [...Array(10)].map((_, i) => tile(String.fromCharCode(0x1B50 + i), String(i))).join('');
   const PADA = [['᭞', ',', 'carik'], ['᭟', '.', 'carik pareren'], ['᭝', ':', 'carik pamungkah'], ['ᬒᬁ', 'om', 'ongkara'], ['᭚', '', 'panti'], ['᭛', '', 'pamada'], ['᭜', '', 'windu'],
-    ['᭟᭜᭟', '', 'pasalinan'], ['᭠', '', 'pameneng']];
+    ['᭟᭜᭟', '', 'pasalinan'], ['᭠', '', 'pameneng'], ['᭽', '', 'panti lantang'], ['᭾', '', 'pamada lantang']];
   $('g-pada').innerHTML = PADA.map(([c, l, n]) => tile(c, l, n, l || c)).join('');
+  // Notasi gamelan: nada, tanda instrumen (digabung di atas/bawah nada), dan pukulan kendang
+  const G = AksaraBali.GAMELAN, gabung = c => /[\u1B6B-\u1B73]/.test(c);
+  $('g-gamelan').innerHTML = Object.keys(G).map(c => tile((gabung(c) ? '᭡' : '') + c, '', G[c].replace(/ \(.*\)/, '') + (gabung(c) ? ' (pada dong)' : ''), c)).join('');
+  // Glif yang terlalu lebar (pamada lantang, panti lantang) dikecilkan agar muat di kotaknya
+  document.fonts.ready.then(() => document.querySelectorAll('#g-pada .tile .aks, #g-gamelan .tile .aks').forEach(a => {
+    const w = a.parentElement.clientWidth - 12, l = a.getBoundingClientRect().width; if (l > w) a.style.fontSize = Math.floor(parseFloat(getComputedStyle(a).fontSize) * w / l) + 'px';
+  }));
   document.querySelector('.ref').addEventListener('click', e => {
     const b = e.target.closest('.tile'); if (!b || !b.dataset.s) return;
     sisip(b.dataset.s);
@@ -346,6 +355,8 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
   <div class="grid" id="g-angka"></div>
   <h3>Tanda baca <span class="aks" aria-hidden="true">{CARIK_A}</span><small>carik, ongkara, dan hiasan naskah lontar</small></h3>
   <div class="grid" id="g-pada"></div>
+  <h3>Notasi gamelan <span class="aks" aria-hidden="true">᭦᭡᭢᭣᭤</span><small>titilaras: nada ding dong deng dung dang, tanda instrumen, dan pukulan kendang</small></h3>
+  <div class="grid" id="g-gamelan"></div>
 </div></section>'''
 potong('<section class="ref" id="huruf"><div class="wrap">', '</div></section>', HURUF_HTML)
 
@@ -471,7 +482,8 @@ rep('/* Paribasan */', '/* Kepala bagian ungkapan */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 # Motif khas Bali untuk pola editor dan latar bagian Huruf
-import motif
+import motif, hias
 s = motif.pasang(s, 'bali', '#2a2618')
+s = hias.pasang(s, [('᭚', '᭚', 'panti'), ('᭛', '᭛', 'pamada'), ('᭜', '᭜', 'windu'), ('᭟᭜᭟', '᭟᭜᭟', 'pasalinan'), ('᭠', '᭠', 'pameneng'), ('᭽', '᭽', 'panti lantang'), ('᭾', '᭾', 'pamada lantang')], 'Aksara Bali', catatan=' Ketik <b>ö</b> untuk pepet tedung <span class="aks">ᭃ</span> dan <b>^ai</b>, <b>^au</b> untuk <span class="aks">ᬐ ᬒ</span>. Panti, pamada, windu, dan tanda hiasan lain ada di bawah Contoh.')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))

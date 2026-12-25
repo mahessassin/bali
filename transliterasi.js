@@ -15,6 +15,11 @@
   const CECEK = 'ᬂ', SURANG = 'ᬃ', BISAH = 'ᬄ', ULU_CANDRA = 'ᬁ';
   const CARIK = '᭞', PAREREN = '᭟', PAMUNGKAH = '᭝';
   const ONGKARA = 'ᬒᬁ';
+  // Notasi gamelan (U+1B61–1B7C): dilewatkan apa adanya, diberi nama saat disorot
+  const GAMELAN = { '᭡': 'dong', '᭢': 'deng', '᭣': 'dung', '᭤': 'dang', '᭥': 'dang surang', '᭦': 'ding', '᭧': 'daeng', '᭨': 'deung', '᭩': 'daing', '᭪': 'dang gede',
+    '᭫': 'tegeh (oktaf tinggi)', '᭬': 'endep (oktaf rendah)', '᭭': 'kempul', '᭮': 'kempli', '᭯': 'jegogan', '᭰': 'kempul dan jegogan', '᭱': 'kempli dan jegogan', '᭲': 'bende', '᭳': 'gong',
+    '᭴': 'dug (tangan kanan terbuka)', '᭵': 'dag (tangan kanan terbuka)', '᭶': 'tuk (tangan kanan tertutup)', '᭷': 'tak (tangan kanan tertutup)',
+    '᭸': 'pang (tangan kiri terbuka)', '᭹': 'pung (tangan kiri terbuka)', '᭺': 'plak (tangan kiri tertutup)', '᭻': 'pluk (tangan kiri tertutup)', '᭼': 'ping (tangan kiri terbuka)' };
   const ANGKA = [...Array(10)].map((_, i) => String.fromCharCode(0x1B50 + i));
 
   // Aksara wianjana: wreastra (bahasa Bali) dan swalalita (Kawi, Sanskerta)
@@ -37,20 +42,20 @@
 
   const VOKAL = {
     a: '', i: 'ᬶ', u: 'ᬸ', 'é': 'ᬾ', o: 'ᭀ', e: 'ᭂ',
-    'ā': 'ᬵ', 'ī': 'ᬷ', 'ū': 'ᬹ', 'ṛ': 'ᬺ', 'ṝ': 'ᬻ', 'ḷ': 'ᬼ', 'ḹ': 'ᬽ'
+    'ā': 'ᬵ', 'ī': 'ᬷ', 'ū': 'ᬹ', 'ṛ': 'ᬺ', 'ṝ': 'ᬻ', 'ḷ': 'ᬼ', 'ḹ': 'ᬽ', 'ö': 'ᭃ'
   };
   const NAMA_VOKAL = {
     i: 'ulu', u: 'suku', 'é': 'taling', o: 'taling tedung', e: 'pepet', 'ā': 'tedung', 'ī': 'ulu sari', 'ū': 'suku ilut',
-    'ṛ': 'guwung macelek', 'ṝ': 'guwung macelek tedung', 'ḷ': 'gantungan la lenga', 'ḹ': 'gantungan la lenga tedung'
+    'ṛ': 'guwung macelek', 'ṝ': 'guwung macelek tedung', 'ḷ': 'gantungan la lenga', 'ḹ': 'gantungan la lenga tedung', 'ö': 'pepet tedung'
   };
   const AKSARA_SWARA = {
-    a: 'ᬅ', 'ā': 'ᬆ', i: 'ᬇ', 'ī': 'ᬈ', u: 'ᬉ', 'ū': 'ᬊ', 'ṛ': 'ᬋ', 'ṝ': 'ᬌ', 'ḷ': 'ᬍ', 'ḹ': 'ᬎ', 'é': 'ᬏ', o: 'ᬑ'
+    a: 'ᬅ', 'ā': 'ᬆ', i: 'ᬇ', 'ī': 'ᬈ', u: 'ᬉ', 'ū': 'ᬊ', 'ṛ': 'ᬋ', 'ṝ': 'ᬌ', 'ḷ': 'ᬍ', 'ḹ': 'ᬎ', 'é': 'ᬏ', o: 'ᬑ', ai: 'ᬐ', au: 'ᬒ'
   };
   const SELALU_SWARA = new Set(['ṛ', 'ṝ', 'ḷ', 'ḹ']);   // ṛ dan ḷ tanpa konsonan selalu aksara swara
   const AKHIR = { ng: CECEK, r: SURANG, h: BISAH };
   const NAMA_AKHIR = { ng: 'cecek', r: 'surang', h: 'bisah' };
 
-  const TOKEN = /\^|ॐ|\u0310|ng|ny|kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|[aiuéoeāīūṛṝḷḹ]|[bcdfghjklmnpqrstvwyzṭḍṇśṣ]|[ṁḥ]|[0-9]+|[\s\S]/g;
+  const TOKEN = /\^|ॐ|\u0310|ng|ny|kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|[aiuéoeāīūṛṝḷḹö]|[bcdfghjklmnpqrstvwyzṭḍṇśṣ]|[ṁḥ]|[0-9]+|[\s\S]/g;
   const TITIK = { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' };
 
   function siapkan(teks) {
@@ -70,7 +75,8 @@
     return teks.normalize('NFC')
       .replace(/(?<=^|[\s\p{L}'^])\.([tdnsrlmhTDNSRLMH])/gu, (m, b) => besar(b, TITIK[b.toLowerCase()]))
       .replace(/(?<=^|[\s\p{L}'^])\.([eE])/gu, (m, b) => (b === 'E' ? 'É' : 'é'))
-      .replace(/\^/g, '').replace(/n'y/gi, m => m.replace("'", ''));
+      .replace(/\^/g, '').replace(/n'y/gi, m => m.replace("'", ''))
+      .replace(/[\u1B4E\u1B4F\u1B5A-\u1B60\u1B61-\u1B7C\u1B7D-\u1B7F]/g, '').replace(/ {2,}/g, ' ');   // tanda hiasan tidak punya bacaan Latin
   }
 
   // Memecah teks menjadi suku kata aksara: [{a: aksara, l: bacaan Latin, k: keterangan}]
@@ -108,6 +114,11 @@
         continue;
       }
 
+      if (x === 'a' && pakaiSwara && !mati && (lanjut === 'i' || lanjut === 'u') && !lanjutAwal) {   // ^ai → ᬐ (airsana), ^au → ᬒ (aukara)
+        baru(AKSARA_SWARA['a' + lanjut], 'a' + lanjut, `aksara swara a${lanjut}`); i++;
+        mati = false; sesudahVokal = true; putus = false;
+        continue;
+      }
       if (x in VOKAL) {
         if (!mati && (pakaiSwara || SELALU_SWARA.has(x)) && x in AKSARA_SWARA) baru(AKSARA_SWARA[x], x, `aksara swara ${x}`);
         else if (mati && awal[i]) tambah(ADEG + 'ᬳ' + VOKAL[x], x,          // tanpa spasi: anak iku → …ᬓ᭄ᬳᬶ…
@@ -153,6 +164,7 @@
       else if (x === ',') seg.push({ a: CARIK, l: x, k: ['carik'] });
       else if (x === '.') seg.push({ a: PAREREN, l: x, k: ['carik pareren'] });
       else if (x === ':') seg.push({ a: PAMUNGKAH, l: x, k: ['carik pamungkah'] });
+      else if (x in GAMELAN) seg.push({ a: x, l: '', k: ['notasi gamelan: ' + GAMELAN[x]] });
       else if (x !== "'") seg.push({ a: x, l: x, k: [] });
       cur = null;
     }
@@ -171,7 +183,7 @@
   const SWARA = {};
   for (const [l, a] of Object.entries(AKSARA_SWARA)) SWARA[a] = l;
   SWARA['ᬐ'] = 'ai'; SWARA['ᬒ'] = 'au';
-  const BALIK_VOKAL = { 'ᬶ': 'i', 'ᬷ': 'ī', 'ᬸ': 'u', 'ᬹ': 'ū', 'ᬾ': 'é', 'ᬿ': 'ai', 'ᭀ': 'o', 'ᭁ': 'au', 'ᭂ': 'e', 'ᭃ': 'eu',
+  const BALIK_VOKAL = { 'ᬶ': 'i', 'ᬷ': 'ī', 'ᬸ': 'u', 'ᬹ': 'ū', 'ᬾ': 'é', 'ᬿ': 'ai', 'ᭀ': 'o', 'ᭁ': 'au', 'ᭂ': 'e', 'ᭃ': 'ö',
     'ᬺ': 'ṛ', 'ᬻ': 'ṝ', 'ᬼ': 'ḷ', 'ᬽ': 'ḹ' };
   const BALIK_AKHIR = { [CECEK]: 'ng', [SURANG]: 'r', [BISAH]: 'h', [ULU_CANDRA]: 'm\u0310', 'ᬀ': 'm\u0310' };
 
@@ -215,6 +227,6 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraBali = { alihAksara, analisis, balik, siapkan, latinRapi, WIANJANA, VOKAL, AKSARA_SWARA, AKHIR, ADEG, ANGKA, ONGKARA, TENTANG };
+  root.AksaraBali = { alihAksara, analisis, balik, siapkan, latinRapi, WIANJANA, VOKAL, AKSARA_SWARA, AKHIR, ADEG, ANGKA, ONGKARA, GAMELAN, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraBali;
 })(typeof window !== 'undefined' ? window : globalThis);
