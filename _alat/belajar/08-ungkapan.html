@@ -1,0 +1,106 @@
+slug: ungkapan
+nama: Membaca ungkapan Bali
+label: uṅkapan
+nama_panjang: Membaca ungkapan dan falsafah Bali dalam aksara Bali
+judul: Membaca Ungkapan Bali dalam Aksara Bali: Tri Hita Karana, Tat Twam Asi, dan Lainnya
+deskripsi: Pelajaran 8 belajar aksara Bali: membaca ungkapan dan falsafah Bali seperti Tri Hita Karana, Tat twam asi, dan Désa kala patra dalam aksara Bali, dengan spasi atau tanpa spasi seperti lontar, lengkap dengan arti dan latihan interaktif. Gratis.
+ajarkan: Membaca kalimat dan ungkapan Bali dalam aksara Bali
+ringkas: Semua pelajaran dipakai sekaligus: membaca <i>Tri Hita Karana</i>, <i>Tat twam asi</i>, dan ungkapan lain, dengan atau tanpa spasi.
+h1: Membaca ungkapan Bali
+lead: Ungkapan dan falsafah berikut akrab dalam kehidupan orang Bali. Kalimatnya pendek dan memakai hampir semua yang sudah kamu pelajari, jadi cocok untuk <b>latihan membaca</b>.
+=== isi
+  <section>
+    <h2>Cara membaca kalimat panjang</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span>Cari aksara dasarnya</h3><p>Setiap aksara wreastra, swalalita, atau aksara swara adalah awal suku kata baru. Baca satu per satu dari kiri.</p></div>
+      <div><h3><span class="no">2</span>Lihat pangangge-nya</h3><p>Lihat tanda di atas, bawah, kiri, dan kanan aksara itu. Pangangge suara mengubah vokal, pangangge tengenan menutup suku kata.</p></div>
+      <div><h3><span class="no">3</span>Gantungan berarti konsonan sebelumnya mati</h3><p>Kalau ada gantungan atau gempelan, bunyi <i>a</i> aksara sebelumnya hilang. Dalam tulisan tanpa spasi, di sinilah sering ada batas kata.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Enam ungkapan</h2>
+    <p>Coba baca aksaranya dulu, baru buka bacaan dan artinya. Pilih <b>Tanpa spasi</b> untuk berlatih membaca seperti lontar.</p>
+    <div class="seg-pb" role="group" aria-label="Cara menulis">
+      <button type="button" class="biasa" data-spasi="1" aria-pressed="true">Dengan spasi</button>
+      <button type="button" class="biasa" data-spasi="0" aria-pressed="false">Tanpa spasi</button>
+    </div>
+    <ol class="paribasan" id="daftar-pb"></ol>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Ungkapan mana ini?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="arti">
+      <div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tradisional">
+      <div class="latihan-kepala"><h3>3 · Baca tanpa spasi</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selamat, kamu sudah menyelesaikan semua pelajaran!</b> Lanjutkan dengan menulis ungkapan favoritmu di alat, atau buat dokumen lengkap di <a href="../../dokumen/">Dokumen aksara Bali</a>.</p>
+      <a class="tombol" href="../../#ungkapan">Lihat ungkapan di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraBali;
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const aks = (p, spasi) => alihAksara(p, { spasi });
+
+  const PB = [
+    ['Paras paros sarpanaya, salunglung sabayantaka.', 'Saling menghargai pendapat; bersatu dalam suka dan duka.', 'Ungkapan Bali tentang kebersamaan'],
+    ['Tri Hita Karana', 'Tiga penyebab kesejahteraan: hubungan yang selaras dengan Tuhan (parhyangan), dengan sesama manusia (pawongan), dan dengan alam (palemahan).', 'Falsafah hidup masyarakat Bali'],
+    ['Tat twam asi', 'Engkau adalah aku. Apa yang kita rasakan juga dirasakan orang lain, jadi perlakukan orang lain seperti diri sendiri.', 'Ajaran susila, dari bahasa Sanskerta'],
+    ['Désa kala patra', 'Menyesuaikan diri dengan tempat, waktu, dan keadaan.', 'Prinsip adat Bali'],
+    ['Rwa bhinéda', 'Dua hal yang berbeda tetapi selalu berpasangan dan saling melengkapi: baik dan buruk, siang dan malam.', 'Falsafah keseimbangan Bali'],
+    ['Bhinnéka tunggal ika tan hana dharma mangrwa.', 'Berbeda-beda, tetapi satu jua; tidak ada kebenaran yang mendua.', 'Kakawin Sutasoma, Mpu Tantular; naskahnya terjaga dalam lontar Bali']
+  ];
+
+  const daftar = document.getElementById('daftar-pb');
+  const gambar = spasi => {
+    daftar.innerHTML = PB.map(([p, a, s]) => `<li><span class="aks" lang="ban-Bali">${aks(p, spasi)}</span><details><summary>Lihat bacaan dan arti</summary><i>${p}</i><small>${a}<br>${s}</small></details></li>`).join('');
+  };
+  document.querySelectorAll('[data-spasi]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-spasi]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    gambar(b.dataset.spasi === '1');
+  }));
+  gambar(true);
+
+  const soalBaca = spasi => () => {
+    const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 3);
+    return {
+      kunci: p[0] + spasi,
+      soal: `<span class="aks" lang="ban-Bali" style="font-size:clamp(28px,5.5vw,42px)">${aks(p[0], spasi)}</span>`,
+      ket: spasi ? 'Ungkapan ini dibaca…' : 'Ditulis tanpa spasi. Dibaca…',
+      pilihan: acak([p, ...lain]).map(x => ({ isi: `<i>${x[0]}</i>`, benar: x === p })),
+      pujian: `Benar! ${p[0]}: ${p[1]}`,
+      koreksi: `Belum tepat. Itu ${p[0]}: ${p[1]}`
+    };
+  };
+  latihan(document.getElementById('baca'), { jumlah: 6, buat: soalBaca(true) });
+
+  latihan(document.getElementById('arti'), {
+    jumlah: 6,
+    buat: () => {
+      const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 2);
+      return {
+        kunci: p[0],
+        soal: `<span class="aks" lang="ban-Bali" style="font-size:clamp(28px,5.5vw,42px)">${aks(p[0], true)}</span>`,
+        ket: 'Apa arti ungkapan ini?',
+        pilihan: acak([p, ...lain]).map(x => ({ isi: x[1], benar: x === p })),
+        pujian: `Benar! ${p[0]} (${p[2]})`,
+        koreksi: `Belum tepat. Itu ${p[0]}: ${p[1]}`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tradisional'), { jumlah: 6, buat: soalBaca(false) });

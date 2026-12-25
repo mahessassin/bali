@@ -156,7 +156,9 @@ rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸ
     f'<p class="salam"><span class="aks" lang="ban-Bali">{SALAM}</span> Rahajeng rauh</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Bali</i></h1>')
 rep('<a href="#paribasan">Paribasan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../sunda/">Aksara Sunda</a>',
-    '<a href="#ungkapan">Ungkapan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
+    '<a href="#ungkapan">Ungkapan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
+# Tautan ke Belajar aksara Bali (bagian JAWA-SAJA untuk Belajar Jawa sudah dibuang)
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
 rep('<p class="lead">Ketik dalam huruf Latin, aksara Jawa langsung muncul, lengkap dengan pasangan dan sandhangan. Bisa juga sebaliknya, dari aksara ke Latin.</p>',
     '<p class="lead">Ketik dalam huruf Latin, aksara Bali langsung muncul, lengkap dengan gantungan dan pangangge. Bisa juga sebaliknya, dari aksara ke Latin.</p>')
 seg = json.loads(subprocess.check_output(['node', '-e', 'const B=require(%s);console.log(JSON.stringify(B.analisis("Aksara Bali").map(s=>[s.a,s.l])))' % json.dumps(MESIN)]))
@@ -340,6 +342,7 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
     <h2>Huruf dan pangangge</h2>
     <span class="aks" aria-hidden="true">{JUDUL}</span>
     <p class="cat">Klik huruf untuk menambahkannya ke kotak Latin.</p>
+    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">8 pelajaran aksara Bali</a>, lengkap dengan latihan.</p>
   </div>
   <h3>Wreastra <span class="aks" aria-hidden="true">{WIANJANA}</span><small>18 aksara dasar untuk bahasa Bali: ha na ca ra ka, da ta sa wa la, ma ga ba nga, pa ja ya nya</small></h3>
   <div class="grid" id="g-wyanjana"></div>

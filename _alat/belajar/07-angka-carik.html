@@ -1,0 +1,137 @@
+slug: angka-carik
+nama: Angka dan carik
+label: aṅka
+nama_panjang: Angka dan tanda baca carik dalam aksara Bali
+judul: Angka Bali 0–9, Carik, Carik Pareren, dan Tanda Baca Lontar
+deskripsi: Pelajaran 7 belajar aksara Bali: sepuluh angka Bali, angka yang diapit carik, tahun Saka, carik dan carik pareren sebagai koma dan titik, carik pamungkah, serta tanda hiasan naskah lontar, dengan latihan interaktif. Gratis.
+ajarkan: Angka dan tanda baca aksara Bali
+ringkas: Sepuluh angka, angka diapit carik, tahun Saka, serta carik, carik pareren, dan tanda baca lontar lainnya.
+h1: Angka dan carik
+lead: Aksara Bali punya <b>sepuluh angka</b> sendiri dan tanda baca yang disebut <b>carik</b>. Di tengah kalimat, angka selalu diapit carik agar tidak tertukar dengan aksara.
+=== isi
+  <section>
+    <h2>Sepuluh angka</h2>
+    <div class="ngalagena lima">
+      <div class="ng"><span class="aks" lang="ban-Bali">᭐</span><b>0</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭑</span><b>1</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭒</span><b>2</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭓</span><b>3</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭔</span><b>4</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭕</span><b>5</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭖</span><b>6</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭗</span><b>7</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭘</span><b>8</b></div>
+      <div class="ng"><span class="aks" lang="ban-Bali">᭙</span><b>9</b></div>
+    </div>
+    <p>Angka ditulis dari kiri ke kanan, sama seperti angka Latin. Beberapa angka bentuknya mirip aksara. Karena itu angka di tengah kalimat diapit <b>carik</b> <span class="aks">᭞</span>:</p>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th></tr></thead>
+      <tbody>
+        <tr><td><i>tanggal 17</i></td><td class="aks" data-aks="tanggal 17"></td></tr>
+        <tr><td><i>śaka 1948</i></td><td class="aks" data-aks="śaka 1948"></td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Tahun Saka.</b> Kalender Bali memakai tahun Saka, yang berselisih 78 tahun dengan tahun Masehi. Tahun baru Saka dirayakan dengan <b>Nyepi</b>. Tahun Saka 1948 dimulai pada Nyepi tahun 2026.</p></div>
+  </section>
+
+  <section>
+    <h2>Carik dan tanda baca lain</h2>
+    <div class="tiga-e">
+      <div><span class="aks" lang="ban-Bali">᭞</span><b>carik</b><small>jeda, seperti koma</small></div>
+      <div><span class="aks" lang="ban-Bali">᭟</span><b>carik pareren</b><small>akhir kalimat, seperti titik</small></div>
+      <div><span class="aks" lang="ban-Bali">᭝</span><b>carik pamungkah</b><small>seperti titik dua</small></div>
+    </div>
+    <p>Di alat alih aksara, koma menjadi carik, titik menjadi carik pareren, dan titik dua menjadi carik pamungkah:</p>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th></tr></thead>
+      <tbody>
+        <tr><td><i>Om Swastyastu, rahajeng semeng.</i></td><td class="aks" data-aks="Om Swastyastu, rahajeng semeng."></td></tr>
+      </tbody>
+    </table>
+    <p class="cat">Naskah lontar juga memakai tanda hiasan untuk membuka dan menutup bagian, seperti <span class="aks">᭚</span> panti, <span class="aks">᭛</span> pamada, dan <span class="aks">᭟᭜᭟</span> pasalinan. Semuanya ada di bagian Huruf pada halaman alat.</p>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="kenal">
+      <div class="latihan-kepala"><h3>1 · Angka berapa?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tahun">
+      <div class="latihan-kepala"><h3>2 · Baca angkanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tanda">
+      <div class="latihan-kepala"><h3>3 · Tanda baca apa?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis tanggal atau tahun dan kalimat dengan koma dan titik, lalu lihat angka dan cariknya.</p>
+      <a class="tombol" href="../../?teks=Rahajeng%20Nyepi%2C%20%C5%9Baka%201948.#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { ANGKA } = window.AksaraBali;
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const acakAntara = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const angka = n => '᭞' + [...String(n)].map(d => ANGKA[d]).join('') + '᭞';
+
+  latihan(document.getElementById('kenal'), {
+    jumlah: 10,
+    buat: () => {
+      const d = acakAntara(0, 9), set = new Set([d]);
+      while (set.size < 4) set.add(acakAntara(0, 9));
+      return {
+        kunci: String(d),
+        soal: `<span class="aks" lang="ban-Bali">${ANGKA[d]}</span>`,
+        ket: 'Angka ini adalah…',
+        pilihan: acak([...set]).map(x => ({ isi: String(x), benar: x === d })),
+        pujian: `Benar! ${ANGKA[d]} = ${d}.`,
+        koreksi: `Belum tepat. ${ANGKA[d]} = ${d}.`
+      };
+    }
+  });
+
+  // Pengecoh: dua digit ditukar, atau satu digit diganti
+  const ubah = n => {
+    const s = [...String(n)];
+    if (Math.random() < .5) { const i = acakAntara(0, s.length - 2); [s[i], s[i + 1]] = [s[i + 1], s[i]]; }
+    else s[acakAntara(1, s.length - 1)] = String(acakAntara(0, 9));
+    return Number(s.join(''));
+  };
+  latihan(document.getElementById('tahun'), {
+    jumlah: 8,
+    buat: () => {
+      const n = Math.random() < .5 ? acakAntara(10, 99) : acakAntara(1900, 2100), set = new Set([n]);
+      for (let i = 0; set.size < 4 && i < 80; i++) { const x = ubah(n); if (String(x).length === String(n).length) set.add(x); }
+      while (set.size < 4) set.add(n + acakAntara(1, 9));
+      return {
+        kunci: String(n),
+        soal: `<span class="aks" lang="ban-Bali">${angka(n)}</span>`,
+        ket: 'Angka yang diapit carik ini dibaca…',
+        pilihan: acak([...set]).map(x => ({ isi: String(x), benar: x === n })),
+        pujian: `Benar! ${angka(n)} = ${n}.`,
+        koreksi: `Belum tepat. ${angka(n)} = ${n}.`
+      };
+    }
+  });
+
+  const TANDA = [['᭞', 'carik'], ['᭟', 'carik pareren'], ['᭝', 'carik pamungkah'], ['ᬒᬁ', 'ongkara'], ['᭟᭜᭟', 'pasalinan']];
+  latihan(document.getElementById('tanda'), {
+    jumlah: 6,
+    buat: () => {
+      const t = pilih(TANDA), lain = acak(TANDA.filter(x => x !== t)).slice(0, 3);
+      return {
+        kunci: t[1],
+        soal: `<span class="aks" lang="ban-Bali">${t[0]}</span>`,
+        ket: 'Tanda ini bernama…',
+        pilihan: acak([t, ...lain]).map(x => ({ isi: x[1], benar: x === t })),
+        pujian: `Benar! ${t[0]} adalah ${t[1]}.`,
+        koreksi: `Belum tepat. ${t[0]} adalah ${t[1]}.`
+      };
+    }
+  });
