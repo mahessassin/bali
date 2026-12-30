@@ -51,6 +51,9 @@
   const AKSARA_SWARA = {
     a: 'ᬅ', 'ā': 'ᬆ', i: 'ᬇ', 'ī': 'ᬈ', u: 'ᬉ', 'ū': 'ᬊ', 'ṛ': 'ᬋ', 'ṝ': 'ᬌ', 'ḷ': 'ᬍ', 'ḹ': 'ᬎ', 'é': 'ᬏ', o: 'ᬑ', ai: 'ᬐ', au: 'ᬒ'
   };
+  // Diftong ai/au (terutama kata Kawi dan Sanskerta) ditulis dengan taling detya dan taling detya matedung.
+  // Bawaannya ai/au tetap dua vokal (pantai → ᬧᬦ᭄ᬢᬳᬶ); tulis ^ di antaranya untuk pangangge: da^itya → ᬤᬿᬢ᭄ᬬ.
+  const DIFTONG = { i: 'ᬿ', u: 'ᭁ' }, NAMA_DIFTONG = { i: 'taling detya', u: 'taling detya matedung' };
   const SELALU_SWARA = new Set(['ṛ', 'ṝ', 'ḷ', 'ḹ']);   // ṛ dan ḷ tanpa konsonan selalu aksara swara
   const AKHIR = { ng: CECEK, r: SURANG, h: BISAH };
   const NAMA_AKHIR = { ng: 'cecek', r: 'surang', h: 'bisah' };
@@ -104,6 +107,12 @@
       const x = t[i], lanjut = t[i + 1], lanjutAwal = !!awal[i + 1];
       const lanjutVokal = lanjut in VOKAL && !lanjutAwal;
 
+      if (x === '^' && cur && !mati && !awal[i] && t[i - 1] === 'a' && (lanjut === 'i' || lanjut === 'u') && !lanjutAwal) {
+        if (cur.a === AKSARA_SWARA.a) { cur.a = AKSARA_SWARA['a' + lanjut]; cur.l += lanjut; cur.k = [`aksara swara a${lanjut}`]; }   // ^a^i → ᬐ
+        else tambah(DIFTONG[lanjut], lanjut, `${NAMA_DIFTONG[lanjut]} (a${lanjut})`);                                          // da^itya → ᬤᬿᬢ᭄ᬬ
+        i++; swara = false; sesudahVokal = true; putus = false;
+        continue;
+      }
       if (x === '^') { if (!mati) swara = true; continue; }
       const pakaiSwara = swara; swara = false;
 
