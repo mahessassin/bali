@@ -235,7 +235,7 @@ HURUF_JS = r'''  const tile = (aks, lat, nama, sisipan = lat) =>
     ['kṛ', 'guwung macelek'], ['kṝ', 'guwung macelek tedung'], ['kḷ', 'la lenga'], ['kḹ', 'la lenga tedung'], ['kö', 'pepet tedung'], ['kang', 'cecek'], ['kar', 'surang'], ['kah', 'bisah'], ['kam̐', 'ulu candra'], ['k', 'adeg-adeg']];
   $('g-sandhangan').innerHTML = PANGANGGE.map(([l, n]) => tile(alihAksara(l), l, n)).join('')
     // Taling detya (ai) dan taling detya matedung (au): ditulis dengan ^ di antara a dan i/u
-    + tile('ᬓᬿ', 'kai', 'taling detya', 'ka^i') + tile('ᬓᭁ', 'kau', 'taling detya matedung', 'ka^u') + tile('ᬓᬀ', '', 'ulu ricem', '');
+    + tile('ᬓᬿ', 'kai', 'taling detya', 'ka^i') + tile('ᬓᭁ', 'kau', 'taling detya matedung', 'ka^u') + tile('ᬓᬀ', '', 'ulu ricem', 'ᬀ');
   $('g-angka').innerHTML = [...Array(10)].map((_, i) => tile(String.fromCharCode(0x1B50 + i), String(i))).join('');
   const PADA = [['᭞', ',', 'carik'], ['᭟', '.', 'carik pareren'], ['᭝', ':', 'carik pamungkah'], ['ᬒᬁ', 'om', 'ongkara'], ['᭚', '', 'panti'], ['᭛', '', 'pamada'], ['᭜', '', 'windu'],
     ['᭟᭜᭟', '', 'pasalinan'], ['᭠', '', 'pameneng'], ['᭽', '', 'panti lantang'], ['᭾', '', 'pamada lantang']];

@@ -142,9 +142,9 @@
         continue;
       }
 
-      if (x === '\u0310' || x === 'ṁ' || x === 'ḥ') {                     // ulu candra, cecek, bisah
-        const [a, n] = x === '\u0310' ? [ULU_CANDRA, 'ulu candra (m\u0310)'] : x === 'ṁ' ? [CECEK, 'cecek (ṁ)'] : [BISAH, 'bisah (ḥ)'];
-        const l = x === '\u0310' ? 'm\u0310' : x;
+      if (x === '\u0310' || x === 'ṁ' || x === 'ḥ' || x === 'ᬀ') {         // ulu candra, cecek, bisah, ulu ricem (disisipkan dari kartu)
+        const [a, n] = x === '\u0310' ? [ULU_CANDRA, 'ulu candra (m\u0310)'] : x === 'ᬀ' ? ['ᬀ', 'ulu ricem (m\u0310)'] : x === 'ṁ' ? [CECEK, 'cecek (ṁ)'] : [BISAH, 'bisah (ḥ)'];
+        const l = x === '\u0310' || x === 'ᬀ' ? 'm\u0310' : x;
         if (cur && !mati) tambah(a, l, n);
         else { tutup(); seg.push(cur = { a, l, k: [n] }); }
         sesudahVokal = false;
